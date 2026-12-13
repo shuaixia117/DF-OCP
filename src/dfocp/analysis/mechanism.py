@@ -1,6 +1,6 @@
 """机制分析：数字金融使用与金融素养。"""
-from config import CATS_M4
-from utils import ols, full_table
+from ..config import CATS_M4
+from ..stats_utils import full_table, ols
 
 
 def run(df):

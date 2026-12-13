@@ -4,8 +4,9 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 from statsmodels.miscmodels.ordinal_model import OrderedModel
-from config import CATS_M4
-from utils import ols, design, regression_table, stars
+
+from ..config import CATS_M4
+from ..stats_utils import design, ols, regression_table, stars
 
 CONT = ["parentedu"]
 

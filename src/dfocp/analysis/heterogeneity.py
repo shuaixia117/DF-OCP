@@ -1,8 +1,9 @@
 """异质性检验：分组回归与交互项检验。"""
 import pandas as pd
 from scipy import stats
-from config import CATS_M4
-from utils import ols, coef_cell, stars
+
+from ..config import CATS_M4
+from ..stats_utils import coef_cell, ols, stars
 
 # (维度, 分组变量, 从控制变量中剔除的变量, [(取值, 组名), ...], 交互项模型中的比较组取值)
 GROUPS = [

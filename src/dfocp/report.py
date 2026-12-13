@@ -2,10 +2,9 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
-from config import PDF_FILE, TAB_DIR, NOTE
-from plot_style import setup
 
-setup()
+from .config import NOTE
+
 A4 = (8.27, 11.69)
 
 
@@ -58,9 +57,9 @@ def cover(pdf, sections):
     plt.close(fig)
 
 
-def build(tables, figures):
+def build(tables, figures, paths):
     """tables: [(标题, DataFrame, 注释)]；figures: [(标题, Figure)]"""
-    with PdfPages(PDF_FILE) as pdf:
+    with PdfPages(paths.pdf_file) as pdf:
         cover(pdf, [t[0] for t in tables] + [f[0] for f in figures])
         for title, df, note in tables:
             draw_table(pdf, title, df, note)
@@ -69,6 +68,6 @@ def build(tables, figures):
             pdf.savefig(fig)
             plt.close(fig)
 
-    with pd.ExcelWriter(TAB_DIR / "全部结果表格.xlsx") as writer:
+    with pd.ExcelWriter(paths.xlsx_file) as writer:
         for title, df, _ in tables:
             df.to_excel(writer, sheet_name=title.split(" ")[0][:31], index=False)

@@ -1,7 +1,8 @@
 """基准回归：逐步加入控制变量的 OLS 模型。"""
 import pandas as pd
-from config import CATS_M2, CATS_M3, CATS_M4, CONTROL_NAMES
-from utils import ols, full_table, wald_test
+
+from ..config import CATS_M2, CATS_M3, CATS_M4, CONTROL_NAMES
+from ..stats_utils import full_table, ols, wald_test
 
 SPECS = {
     "(1) ZOP": ([], []),

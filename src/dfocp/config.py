@@ -1,12 +1,49 @@
 """项目路径、变量编码与标签。"""
+from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "thesis_analysis_data.xlsx"   # 分析数据
-SURVEY_FILE = ROOT / "data" / "处理版.xlsx"               # 问卷原始导出（多选题）
-TAB_DIR = ROOT / "output" / "tables"
-FIG_DIR = ROOT / "output" / "figures"
-PDF_FILE = ROOT / "output" / "结果.pdf"
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_DATA_DIR = ROOT / "data"
+DEFAULT_OUTPUT_DIR = ROOT / "output"
+
+DATA_FILENAME = "thesis_analysis_data.xlsx"   # 分析数据
+SURVEY_FILENAME = "处理版.xlsx"               # 问卷原始导出（多选题）
+
+
+@dataclass(frozen=True)
+class Paths:
+    """输入数据与输出结果的位置。"""
+    data_dir: Path = DEFAULT_DATA_DIR
+    output_dir: Path = DEFAULT_OUTPUT_DIR
+
+    @property
+    def data_file(self):
+        return Path(self.data_dir) / DATA_FILENAME
+
+    @property
+    def survey_file(self):
+        return Path(self.data_dir) / SURVEY_FILENAME
+
+    @property
+    def tab_dir(self):
+        return Path(self.output_dir) / "tables"
+
+    @property
+    def fig_dir(self):
+        return Path(self.output_dir) / "figures"
+
+    @property
+    def pdf_file(self):
+        return Path(self.output_dir) / "结果.pdf"
+
+    @property
+    def xlsx_file(self):
+        return self.tab_dir / "全部结果表格.xlsx"
+
+    def make_dirs(self):
+        self.tab_dir.mkdir(parents=True, exist_ok=True)
+        self.fig_dir.mkdir(parents=True, exist_ok=True)
+
 
 # 中文字体候选（按顺序选用已安装的第一个）
 FONTS = ["SimHei", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",

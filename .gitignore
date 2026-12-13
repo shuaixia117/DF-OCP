@@ -7,3 +7,10 @@ __pycache__/
 
 # 问卷数据不纳入版本管理
 data/
+
+# 模拟数据演示产物（python main.py --demo）
+demo/
+
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
