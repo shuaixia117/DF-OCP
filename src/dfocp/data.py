@@ -1,6 +1,7 @@
 """读取分析数据并构造变量。"""
 import pandas as pd
-from config import DATA_FILE, SURVEY_FILE, SURVEY_COLUMNS
+
+from .config import SURVEY_COLUMNS, Paths
 
 
 def zscore(s):
@@ -8,15 +9,26 @@ def zscore(s):
     return (s - s.mean()) / s.std()
 
 
-def load_data():
-    df = pd.read_excel(DATA_FILE, sheet_name="数据")
-    survey = pd.read_excel(SURVEY_FILE).iloc[:, list(SURVEY_COLUMNS)]
+def check_inputs(paths):
+    """确认数据文件存在，否则给出明确提示。"""
+    missing = [f for f in (paths.data_file, paths.survey_file) if not f.exists()]
+    if missing:
+        names = "\n  ".join(str(f) for f in missing)
+        raise FileNotFoundError(
+            f"找不到数据文件：\n  {names}\n"
+            "真实问卷数据未随仓库公开。可运行 `python main.py --demo` 使用模拟数据演示整套流程。")
+
+
+def load_data(paths=Paths()):
+    check_inputs(paths)
+    df = pd.read_excel(paths.data_file, sheet_name="数据")
+    survey = pd.read_excel(paths.survey_file).iloc[:, list(SURVEY_COLUMNS)]
     survey.columns = list(SURVEY_COLUMNS.values())
     return df.merge(survey, on="id", how="left").sort_values("id").reset_index(drop=True)
 
 
-def build_dataset():
-    df = load_data()
+def build_dataset(paths=Paths()):
+    df = load_data(paths)
     items = ["y1", "y2", "y3", "y4", "y5"]
 
     # 被解释变量：过度消费倾向

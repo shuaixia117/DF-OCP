@@ -1,10 +1,8 @@
 """描述性统计：样本特征图、消费特征图、核心变量描述性统计。"""
 import matplotlib.pyplot as plt
 import pandas as pd
-from config import FIG_DIR, VALUE_LABELS, CONTROL_NAMES
-from plot_style import setup
 
-setup()
+from ..config import CONTROL_NAMES, VALUE_LABELS
 
 CORE_VARS = {
     "OP": "过度消费倾向", "ZOP": "标准化OP", "DFU": "数字金融使用", "ZDFU": "标准化DFU",
@@ -45,7 +43,7 @@ def count_multi(series, options):
     return pd.Series({k: s.str.contains(v, regex=False).sum() for k, v in options.items()})
 
 
-def fig_sample(df):
+def fig_sample(df, fig_dir):
     """图5-1 样本人口学特征。"""
     fig, axes = plt.subplots(2, 2, figsize=(11, 9))
     colors = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5"]
@@ -72,11 +70,11 @@ def fig_sample(df):
 
     fig.suptitle("图5-1 样本人口学特征", fontsize=14)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "图5-1_样本人口学特征.png", dpi=200)
+    fig.savefig(fig_dir / "图5-1_样本人口学特征.png", dpi=200)
     return fig
 
 
-def bar_line(counts, n, title, fname, ylabel="人数"):
+def bar_line(counts, n, title, path, ylabel="人数"):
     """柱状图（人数）+ 折线（占比）。"""
     fig, ax = plt.subplots(figsize=(9, 5.5))
     bars = ax.bar(counts.index, counts.values, color="#4472C4", width=0.45, label=ylabel)
@@ -94,20 +92,20 @@ def bar_line(counts, n, title, fname, ylabel="人数"):
     ax.legend(h1 + h2, l1 + l2, loc="upper right")
     ax.set_title(title)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / fname, dpi=200)
+    fig.savefig(path, dpi=200)
     return fig
 
 
-def fig_consumption(df):
+def fig_consumption(df, fig_dir):
     """图5-2~5-4 消费特征。"""
     n = len(df)
     src = count_multi(df["income_source"], {"家庭提供": "家庭提供", "奖/助学金": "奖",
                                             "兼职/实习收入": "兼职", "其他": "其他"})
-    f1 = bar_line(src, n, "图5-2 生活费来源分布", "图5-2_生活费来源.png")
+    f1 = bar_line(src, n, "图5-2 生活费来源分布", fig_dir / "图5-2_生活费来源.png")
 
     svc = count_multi(df["df_services"], {"日常支付与生活缴费": "日常支付", "线上理财与投资": "线上理财",
                                           "信用消费与分期": "信用消费", "线上借贷": "线上借贷"})
-    f2 = bar_line(svc, n, "图5-3 数字金融服务使用情况", "图5-3_数字金融服务使用.png", ylabel="频数")
+    f2 = bar_line(svc, n, "图5-3 数字金融服务使用情况", fig_dir / "图5-3_数字金融服务使用.png", ylabel="频数")
 
     users = df["credit_use"].notna().sum()
     use = count_multi(df["credit_use"], {"大额消费": "大额消费", "日常生活消费": "日常生活",
@@ -120,10 +118,10 @@ def fig_consumption(df):
     ax.set_xlabel(f"占使用数字信贷受访者的比例(%)，n={users}")
     ax.set_title("图5-4 数字信贷主要用途（多选）")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "图5-4_数字信贷用途.png", dpi=200)
+    fig.savefig(fig_dir / "图5-4_数字信贷用途.png", dpi=200)
     return [f1, f2, fig]
 
 
-def run(df):
+def run(df, fig_dir):
     return {"core": core_stats(df), "freq": freq_table(df),
-            "figs": [fig_sample(df)] + fig_consumption(df)}
+            "figs": [fig_sample(df, fig_dir)] + fig_consumption(df, fig_dir)}

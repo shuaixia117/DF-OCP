@@ -3,11 +3,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
-from config import FIG_DIR
-from plot_style import setup
-from utils import stars
 
-setup()
+from ..stats_utils import stars
 
 VARS = ["ZOP", "ZDFU", "ZFL", "ZSFL", "ZOFL"]
 NAMES = ["过度消费倾向", "数字金融使用", "综合金融素养", "主观金融素养", "客观金融素养"]
@@ -30,7 +27,7 @@ def corr_table(df):
     return pd.DataFrame(rows, columns=[""] + VARS)
 
 
-def corr_heatmap(df):
+def corr_heatmap(df, fig_dir):
     """图6-1 相关系数热力图。"""
     R = df[VARS].corr().values
     fig, ax = plt.subplots(figsize=(9, 7.5))
@@ -48,9 +45,9 @@ def corr_heatmap(df):
     fig.colorbar(im, ax=ax, label="Pearson相关系数")
     ax.set_title("图6-1 核心变量Pearson相关性热力图")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "图6-1_相关系数热力图.png", dpi=200)
+    fig.savefig(fig_dir / "图6-1_相关系数热力图.png", dpi=200)
     return fig
 
 
-def run(df):
-    return {"corr": corr_table(df), "fig": corr_heatmap(df)}
+def run(df, fig_dir):
+    return {"corr": corr_table(df), "fig": corr_heatmap(df, fig_dir)}

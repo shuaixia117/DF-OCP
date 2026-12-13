@@ -3,7 +3,8 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
-from config import BASE, VALUE_LABELS, VAR_TITLES, CATS_M4
+
+from .config import BASE, CATS_M4, VALUE_LABELS, VAR_TITLES
 
 
 def design(d, cont=(), cats=(), const=True):
